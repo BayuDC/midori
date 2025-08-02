@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import RevenueStreamWidget from '@/components/dashboard/RevenueStreamWidget.vue';
 
-const { data, refresh } = await useFetch('https://antenaews.telkomambis.com/apiweb.php', {
-    transform: (data) => data.data
+const config = useRuntimeConfig();
+
+const { data, refresh } = await useFetch(config.public.apiUrl, {
+    transform: (data: any) => data.data
 });
-const { data: data2, refresh: refresh2 } = await useFetch('https://antenaews.telkomambis.com/apiweb_chart.php?limit=20');
+const { data: data2, refresh: refresh2 } = await useFetch(`${config.public.chartApiUrl}?limit=20`);
 onMounted(() => {
     setInterval(async () => {
         await refresh();
@@ -12,7 +14,7 @@ onMounted(() => {
         dataKelembapanTanah.value = data.value.kelembapan_tanah || 0;
         dataKecepatanAngin.value = data.value.kecepatan_angin || 0;
         dataCurahHujan.value = data.value.curah_hujan || 0;
-    }, 5000);
+    }, config.public.refreshInterval);
 });
 
 const dataKelembapanTanah = ref(0);

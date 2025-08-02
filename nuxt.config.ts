@@ -8,6 +8,13 @@ export default defineNuxtConfig({
     },
     modules: ['@primevue/nuxt-module', '@nuxt/eslint', '@nuxtjs/tailwindcss'],
     ssr: false,
+    runtimeConfig: {
+        public: {
+            apiUrl: 'https://antenaews.telkomambis.com/apiweb.php',
+            chartApiUrl: 'https://antenaews.telkomambis.com/apiweb_chart.php',
+            refreshInterval: 5000 // 5 seconds
+        }
+    },
     vite: {
         optimizeDeps: {
             include: [
@@ -101,7 +108,7 @@ export default defineNuxtConfig({
     },
     app: {
         head: {
-            title: 'Sakai Nuxt',
+            title: 'Antena EWS',
             link: [
                 { rel: 'stylesheet', href: 'https://fonts.cdnfonts.com/css/lato' },
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }

@@ -2,7 +2,9 @@
 
 <template>
     <div class="layout-footer">
-        SAKAI by
-        <a href="https://primevue.org" target="_blank" rel="noopener noreferrer" class="text-primary font-bold hover:underline">PrimeVue</a>
+        <div>
+            Made with ❤️ by
+            <span class="text-primary font-bold">InoSakti Team</span>
+        </div>
     </div>
 </template>
