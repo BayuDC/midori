@@ -15,23 +15,24 @@ onMounted(() => {
 <template>
     <div class="grid grid-cols-12 gap-8">
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="pi-shopping-cart" label="Kelembapan Tanah" :value="data.kelembapan_tanah" unit="%" />
+            <MyCard icon="material-symbols-light:humidity-percentage-outline" label="Kelembapan Tanah" :value="data.kelembapan_tanah" unit="%" />
+        </div>
+
+        <div class="col-span-12 lg:col-span-4">
+            <MyCard icon="material-symbols-light:mode-fan-outline" label="Kecepatan Angin" :value="data.kecepatan_angin" unit="km/h" />
         </div>
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="pi-shopping-cart" label="Kecepatan Angin" :value="data.kecepatan_angin" unit="km/h" />
+            <MyCard icon="material-symbols-light:rainy-outline" label="Curah Hujan" :value="data.curah_hujan" unit="mm" />
         </div>
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="pi-cloud" label="Curah Hujan" :value="data.curah_hujan" unit="mm" />
+            <MyCard icon="material-symbols-light:partly-cloudy-day-outline" label="Status Hujan" :value="data.status_hujan" />
         </div>
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="pi-shopping-cart" label="Status Hujan" :value="data.status_hujan" />
-        </div>
-        <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="pi-shopping-cart" label="Ketinggian Air" :value="data.ketinggian_air" unit="cm" />
+            <MyCard icon="material-symbols-light:flood-outline" label="Ketinggian Air" :value="data.ketinggian_air" unit="cm" />
         </div>
         <div class="col-span-12 lg:col-span-4">
             <MyCard
-                icon="pi-clock"
+                icon="material-symbols-light:alarm-outline"
                 label="Waktu Server"
                 :value="
                     new Date(data.waktu).toLocaleString('en-GB', {

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Icon } from '@iconify/vue';
+
 defineProps<{
     icon: string;
     label: string;
@@ -20,7 +22,9 @@ defineProps<{
                 </div>
             </div>
             <div class="flex items-center justify-center bg-purple-100 dark:bg-purple-400/10 rounded-border" style="width: 3rem; height: 3rem">
-                <i :class="[icon, 'text-purple-500', 'pi', '!text-2xl']" />
+                <div class="text-purple-500">
+                    <Icon :icon="icon" width="28" height="28" />
+                </div>
             </div>
         </div>
     </div>
