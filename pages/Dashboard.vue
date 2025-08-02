@@ -7,51 +7,97 @@ const { data, refresh } = await useFetch(config.public.apiUrl, {
     transform: (data: any) => data.data
 });
 const { data: data2, refresh: refresh2 } = await useFetch(`${config.public.chartApiUrl}?limit=20`);
+
 onMounted(() => {
     setInterval(async () => {
         await refresh();
         await refresh2();
-        dataKelembapanTanah.value = data.value.kelembapan_tanah || 0;
-        dataKecepatanAngin.value = data.value.kecepatan_angin || 0;
-        dataCurahHujan.value = data.value.curah_hujan || 0;
+        dataLight.value = data.value.light || 0;
+        dataWater.value = data.value.water || 0;
+        dataVoltage.value = data.value.voltage || 0;
+        dataCurrent.value = data.value.current || 0;
+        dataPower.value = data.value.power || 0;
+        dataEnergy.value = data.value.energy || 0;
+        dataFrequency.value = data.value.frequency || 0;
+        dataPowerFactor.value = data.value.pf || 0;
     }, config.public.refreshInterval);
 });
 
-const dataKelembapanTanah = ref(0);
-const dataKecepatanAngin = ref(0);
-const dataCurahHujan = ref(0);
+const dataLight = ref(data.value.light || 0);
+const dataWater = ref(data.value.water || 0);
+const dataVoltage = ref(data.value.voltage || 0);
+const dataCurrent = ref(data.value.current || 0);
+const dataPower = ref(data.value.power || 0);
+const dataEnergy = ref(data.value.energy || 0);
+const dataFrequency = ref(data.value.frequency || 0);
+const dataPowerFactor = ref(data.value.pf || 0);
 </script>
 
 <template>
     <div class="grid grid-cols-12 gap-8">
+        <!-- Light Sensor -->
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="material-symbols-light:humidity-percentage-outline" label="Kelembapan Tanah" :value="data.kelembapan_tanah" unit="%">
-                <Knob v-model="dataKelembapanTanah" :step="10" :min="0" :max="100" :strokeWidth="8" readonly :size="110" />
+            <MyCard icon="material-symbols-light:light-mode-outline" label="Light Intensity" :value="data.light" unit="lux">
+                <Knob v-model="dataLight" :step="10" :min="0" :max="1000" :strokeWidth="8" readonly :size="110" />
             </MyCard>
         </div>
 
+        <!-- Water Level -->
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="material-symbols-light:mode-fan-outline" label="Kecepatan Angin" :value="data.kecepatan_angin" unit="km/h">
-                <Knob v-model="dataKecepatanAngin" :step="1" :min="0" :max="200" :strokeWidth="8" readonly :size="110" />
+            <MyCard icon="material-symbols-light:water-drop-outline" label="Water Level" :value="data.water" unit="cm">
+                <Knob v-model="dataWater" :step="0.1" :min="0" :max="20" :strokeWidth="8" readonly :size="110" />
             </MyCard>
         </div>
+
+        <!-- Voltage -->
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="material-symbols-light:rainy-outline" label="Curah Hujan" :value="data.curah_hujan" unit="mm">
-                <Knob v-model="dataCurahHujan" :step="1" :min="0" :max="300" :strokeWidth="8" readonly :size="110" />
+            <MyCard icon="material-symbols-light:flash-on-outline" label="Voltage" :value="data.voltage" unit="Volt">
+                <Knob v-model="dataVoltage" :step="1" :min="0" :max="250" :strokeWidth="8" readonly :size="110" />
             </MyCard>
         </div>
+
+        <!-- Current -->
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="material-symbols-light:partly-cloudy-day-outline" label="Status Hujan" :value="data.status_hujan" />
+            <MyCard icon="material-symbols-light:flash-auto-outline" label="Current" :value="data.current" unit="Ampere">
+                <Knob v-model="dataCurrent" :step="0.1" :min="0" :max="10" :strokeWidth="8" readonly :size="110" />
+            </MyCard>
         </div>
+
+        <!-- Power -->
         <div class="col-span-12 lg:col-span-4">
-            <MyCard icon="material-symbols-light:flood-outline" label="Ketinggian Air" :value="data.ketinggian_air" unit="cm" />
+            <MyCard icon="material-symbols-light:lightbulb-2-outline" label="Power" :value="data.power" unit="Watt">
+                <Knob v-model="dataPower" :step="10" :min="0" :max="2500" :strokeWidth="8" readonly :size="110" />
+            </MyCard>
         </div>
+
+        <!-- Energy -->
+        <div class="col-span-12 lg:col-span-4">
+            <MyCard icon="material-symbols-light:battery-android-bolt-outline" label="Energy" :value="data.energy" unit="kWh">
+                <Knob v-model="dataEnergy" :step="0.1" :min="0" :max="100" :strokeWidth="8" readonly :size="110" />
+            </MyCard>
+        </div>
+
+        <!-- Frequency -->
+        <div class="col-span-12 lg:col-span-4">
+            <MyCard icon="material-symbols-light:thread-unread-outline" label="Frequency" :value="data.frequency" unit="Hz">
+                <Knob v-model="dataFrequency" :step="0.1" :min="0" :max="60" :strokeWidth="8" readonly :size="110" />
+            </MyCard>
+        </div>
+
+        <!-- Power Factor -->
+        <div class="col-span-12 lg:col-span-4">
+            <MyCard icon="material-symbols-light:analytics-outline" label="Power Factor" :value="data.pf" unit="">
+                <Knob v-model="dataPowerFactor" :step="0.01" :min="0" :max="1" :strokeWidth="8" readonly :size="110" />
+            </MyCard>
+        </div>
+
+        <!-- Server Time -->
         <div class="col-span-12 lg:col-span-4">
             <MyCard
                 icon="material-symbols-light:alarm-outline"
-                label="Waktu Server"
+                label="Server Time"
                 :value="
-                    new Date(data.waktu).toLocaleString('en-GB', {
+                    new Date(data.waktu_server).toLocaleString('en-GB', {
                         hour12: false,
                         hour: '2-digit',
                         minute: '2-digit',
@@ -61,7 +107,7 @@ const dataCurahHujan = ref(0);
             />
         </div>
         <div class="col-span-12">
-            <RevenueStreamWidget title="Grafik Ketinggian Air" :labels="data2.labels" :values="data2.values" />
+            <RevenueStreamWidget title="Voltage Graph" :labels="data2.labels" :values="data2.values" />
         </div>
     </div>
 </template>

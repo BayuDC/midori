@@ -10,8 +10,8 @@ export default defineNuxtConfig({
     ssr: false,
     runtimeConfig: {
         public: {
-            apiUrl: 'https://antenaews.telkomambis.com/apiweb.php',
-            chartApiUrl: 'https://antenaews.telkomambis.com/apiweb_chart.php',
+            apiUrl: 'https://iotplts.telkomambis.com/apiweb.php',
+            chartApiUrl: 'https://iotplts.telkomambis.com/apiweb_chart.php',
             refreshInterval: 5000 // 5 seconds
         }
     },
@@ -109,7 +109,7 @@ export default defineNuxtConfig({
     app: {
         baseURL: '/v2/',
         head: {
-            title: 'Antena EWS',
+            title: 'PLTS Monitoring System',
             link: [{ rel: 'stylesheet', href: 'https://fonts.cdnfonts.com/css/lato' }]
         }
     },

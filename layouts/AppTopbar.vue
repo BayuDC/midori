@@ -7,7 +7,7 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
 <template>
     <div class="layout-topbar !h-16">
         <div class="w-full flex justify-center items-center">
-            <h1 class="text-2xl text-primary font-bold mb-0">Early Warning System</h1>
+            <h1 class="text-2xl text-primary font-bold mb-0">PLTS Monitoring System</h1>
         </div>
 
         <div class="layout-topbar-actions">
