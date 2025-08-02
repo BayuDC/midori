@@ -107,12 +107,10 @@ export default defineNuxtConfig({
         }
     },
     app: {
+        baseURL: '/v2/',
         head: {
             title: 'Antena EWS',
-            link: [
-                { rel: 'stylesheet', href: 'https://fonts.cdnfonts.com/css/lato' },
-                { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
-            ]
+            link: [{ rel: 'stylesheet', href: 'https://fonts.cdnfonts.com/css/lato' }]
         }
     },
     css: ['primeicons/primeicons.css', '~/assets/css/styles.scss'],
