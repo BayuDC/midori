@@ -1,14 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import RevenueStreamWidget from '@/components/dashboard/RevenueStreamWidget.vue';
 
 const { data, refresh } = await useFetch('https://antenaews.telkomambis.com/apiweb.php', {
     transform: (data) => data.data
 });
-
+const { data: data2, refresh: refresh2 } = await useFetch('https://antenaews.telkomambis.com/apiweb_chart.php?limit=20');
 onMounted(() => {
     setInterval(async () => {
         await refresh();
-    }, 1000);
+        await refresh2();
+    }, 5000);
 });
 </script>
 
@@ -45,7 +46,7 @@ onMounted(() => {
             />
         </div>
         <div class="col-span-12">
-            <RevenueStreamWidget />
+            <RevenueStreamWidget title="Grafik Ketinggian Air" :labels="data2.labels" :values="data2.values" />
         </div>
     </div>
 </template>

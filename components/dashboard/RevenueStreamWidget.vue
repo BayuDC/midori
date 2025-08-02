@@ -1,93 +1,80 @@
-<script setup>
+<script setup lang="ts">
+const props = defineProps<{
+    title: string;
+    labels: string[];
+    values: number[];
+}>();
+
 const { getPrimary, getSurface, isDarkTheme } = useLayout();
+const lineData = ref(null);
 
-const chartData = ref(null);
-const chartOptions = ref(null);
+const lineOptions = ref(null);
 
-function setChartData() {
+onMounted(() => {
+    setColorOptions();
+});
+
+function setColorOptions() {
     const documentStyle = getComputedStyle(document.documentElement);
+    const textColor = documentStyle.getPropertyValue('--text-color');
+    const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
+    const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
 
-    return {
-        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+    lineData.value = {
+        labels: props.labels,
         datasets: [
             {
-                type: 'bar',
-                label: 'Subscriptions',
-                backgroundColor: documentStyle.getPropertyValue('--p-primary-400'),
-                data: [4000, 10000, 15000, 4000],
-                barThickness: 32
-            },
-            {
-                type: 'bar',
-                label: 'Advertising',
-                backgroundColor: documentStyle.getPropertyValue('--p-primary-300'),
-                data: [2100, 8400, 2400, 7500],
-                barThickness: 32
-            },
-            {
-                type: 'bar',
-                label: 'Affiliate',
-                backgroundColor: documentStyle.getPropertyValue('--p-primary-200'),
-                data: [4100, 5200, 3400, 7400],
-                borderRadius: {
-                    topLeft: 8,
-                    topRight: 8
-                },
-                borderSkipped: true,
-                barThickness: 32
+                label: 'First Dataset',
+                data: props.values,
+                fill: false,
+                backgroundColor: documentStyle.getPropertyValue('--p-primary-500'),
+                borderColor: documentStyle.getPropertyValue('--p-primary-500'),
+                tension: 0.4
             }
         ]
     };
-}
 
-function setChartOptions() {
-    const documentStyle = getComputedStyle(document.documentElement);
-    const borderColor = documentStyle.getPropertyValue('--surface-border');
-    const textMutedColor = documentStyle.getPropertyValue('--text-color-secondary');
-
-    return {
-        maintainAspectRatio: false,
-        aspectRatio: 0.8,
+    lineOptions.value = {
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
         scales: {
             x: {
-                stacked: true,
                 ticks: {
-                    color: textMutedColor
+                    color: textColorSecondary
                 },
                 grid: {
-                    color: 'transparent',
-                    borderColor: 'transparent'
+                    color: 'rgb(192 132 252 / 0.3)',
+                    drawBorder: false
                 }
             },
             y: {
-                stacked: true,
                 ticks: {
-                    color: textMutedColor
+                    color: textColorSecondary
                 },
                 grid: {
-                    color: borderColor,
-                    borderColor: 'transparent',
-                    drawTicks: false
+                    color: 'rgb(192 132 252 / 0.3)',
+                    drawBorder: false
                 }
             }
         }
     };
 }
 
-watch([getPrimary, getSurface, isDarkTheme], () => {
-    chartData.value = setChartData();
-    chartOptions.value = setChartOptions();
-});
-
-onMounted(() => {
-    chartData.value = setChartData();
-    chartOptions.value = setChartOptions();
-});
+watch(
+    [getPrimary, getSurface, isDarkTheme],
+    () => {
+        setColorOptions();
+    },
+    { immediate: true }
+);
 </script>
 
 <template>
     <div class="card">
-        <div class="font-semibold text-xl mb-4">Revenue Stream</div>
-        <Chart type="bar" :data="chartData" :options="chartOptions" class="h-80" />
+        <div class="font-semibold text-xl mb-4">{{ title }}</div>
+        <Chart type="line" :data="lineData" :options="lineOptions" />
     </div>
 </template>
