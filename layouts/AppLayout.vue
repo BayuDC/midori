@@ -1,7 +1,6 @@
 <script setup>
-import AppTopbar from './AppTopbar.vue';
-import AppSidebar from './AppSidebar.vue';
 import AppFooter from './AppFooter.vue';
+import AppTopbar from './AppTopbar.vue';
 
 const { layoutConfig, layoutState, isSidebarActive } = useLayout();
 
@@ -57,8 +56,7 @@ function isOutsideClicked(event) {
     <div>
         <div class="layout-wrapper" :class="containerClass">
             <AppTopbar />
-            <AppSidebar />
-            <div class="layout-main-container">
+            <div class="max-w-screen-lg mt-24 mx-auto px-8">
                 <div class="layout-main">
                     <NuxtPage />
                 </div>
