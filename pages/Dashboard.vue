@@ -17,9 +17,9 @@ onMounted(() => {
     }, config.public.refreshInterval);
 });
 
-const dataKelembapanTanah = ref(0);
-const dataKecepatanAngin = ref(0);
-const dataCurahHujan = ref(0);
+const dataKelembapanTanah = ref(data.value.kelembapan_tanah || 0);
+const dataKecepatanAngin = ref(data.value.kecepatan_angin || 0);
+const dataCurahHujan = ref(data.value.curah_hujan || 0);
 </script>
 
 <template>
